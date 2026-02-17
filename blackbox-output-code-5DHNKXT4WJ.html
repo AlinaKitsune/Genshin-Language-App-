@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LangQuest - RPG Language Learning</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: url('https://i.imgur.com/5wZ8Z8Z.jpg') no-repeat center center fixed; /* Placeholder Genshin-like background */
+            background-size: cover;
+            color: #fff;
+            text-align: center;
+            overflow-x: hidden;
+        }
+        .overlay {
+            background: rgba(0, 0, 0, 0.7);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        header {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+        }
+        h1 {
+            color: #ffd700;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            color: #333;
+        }
+        .intro-video {
+            width: 100%;
+            max-width: 600px;
+            margin: 20px auto;
+            border-radius: 20px;
+        }
+        .avatar-customizer {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        .avatar-part {
+            margin: 10px;
+            text-align: center;
+        }
+        .avatar-part select {
+            padding: 5px;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+        }
+        .avatar-display {
+            width: 150px;
+            height: 150px;
+            margin: 20px auto;
+            border-radius: 50%;
+            background: #fff;
+            border: 2px solid #ffd700;
+            position: relative;
+            overflow: hidden;
+        }
+        .avatar-display img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .lesson {
+            margin: 20px 0;
+        }
+        .question {
+            font-size: 1.2em;
+            margin-bottom: 20px;
+        }
+        .options {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .option {
+            margin: 10px;
+            padding: 15px;
+            background: #f0f8ff;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .option:hover {
+            background: #ffd700;
+            color: white;
+        }
+        .writing-input {
+            padding: 10px;
+            font-size: 1.2em;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+            width: 80%;
+            margin: 20px auto;
+            display: block;
+        }
+        .progress {
+            margin: 20px 0;
+        }
+        .xp-bar {
+            width: 100%;
+            height: 20px;
+            background: #ddd;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .xp-fill {
+            height: 100%;
+            background: #ffd700;
+            width: 0%;
+            transition: width 0.5s;
+        }
+        button {
+            padding: 10px 20px;
+            background: #ffd700;
+            color: #333;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            margin: 10px;
+        }
+        button:hover {
+            background: #ffed4e;
+        }
+        .streak {
+            font-size: 1.5em;
+            color: #ff6b6b;
+        }
+        .language-select {
+            margin: 20px 0;
+        }
+        .language-select button {
+            margin: 5px;
+        }
+        .story-mode {
+            background: rgba(0, 0, 0, 0.8);
+            padding: 20px;
+            border-radius: 20px;
+            margin: 20px 0;
+        }
+        .scout-section {
+            margin: 20px 0;
+        }
+        .character-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .character {
+            margin: 10px;
+            padding: 10px;
+            background: #fff;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        .character:hover {
+            transform: scale(1.1);
+        }
+        .character img {
+            width: 80px;
+            height: 80px;
+        }
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="overlay">
+        <div id="intro" class="container">
+            <h1>🌟 LangQuest 🌟</h1>
+            <p>Embark on an epic RPG journey to master languages!</p>
+            <video class="intro-video" controls autoplay muted>
+                <source src="https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_1mb.mp4" type="video/mp4"> <!-- Placeholder video; replace with Genshin intro if available -->
+                Your browser does not support the video tag.
+            </video>
+            <button id="start-game">Begin Your Adventure!</button>
+        </div>
+        <div id="home" class="container hidden">
+            <h2>Choose Your Language Quest</h2>
+            <div class="language-select">
+                <button id="english">English</button>
+                <button id="japanese">Japanese</button>
+                <button id="chinese">Chinese</button>
+                <button id="korean">Korean</button>
+            </div>
+        </div>
+        <div id="gender-select" class="container hidden">
+            <h2>Select Your Gender</h2>
+            <button id="girl">Girl (Start with Lumine)</button>
+            <button id="boy">Boy (Start with Aether)</button>
+        </div>
+        <div id="avatar-setup" class="container hidden">
+            <h2>Customize Your Avatar</h2>
+            <div class="avatar-display" id="avatar-display">
+                <img id="avatar-img" src="https://i.imgur.com/placeholder.jpg" alt="Avatar"> <!-- Placeholder -->
+            </div>
+            <div class="avatar-customizer">
+                <div class="avatar-part">
+                    <label>Hair Style:</label>
+                    <select id="hair-style">
+                        <option value="long">Long</option>
+                        <option value="short">Short</option>
+                        <option value="curly">Curly</option>
+                    </select>
+                </div>
+                <div class="avatar-part">
+                    <label>Hair Color:</label>
+                    <select id="hair-color">
+                        <option value="black">Black</option>
+                        <option value="brown">Brown</option>
+                        <option value="blonde">Blonde</option>
+                        <option value="red">Red</option>
+                    </select>
+                </div>
+                <div class="avatar-part">
+                    <label>Clothes:</label>
+                    <select id="clothes">
+                        <option value="shirt">Shirt</option>
+                        <option value="jacket">Jacket</option>
+                        <option value="dress">Dress</option>
+                    </select>
+                </div>
+                <div class="avatar-part">
+                    <label>Skin Tone:</label>
+                    <select id="skin-tone">
+                        <option value="light">Light</option>
+                        <option value="medium">Medium</option>
+                        <option value="dark">Dark</option>
+                    </select>
+                </div>
+            </div>
+            <button id="start-learning">Start Learning!</button>
+        </div>
+        <div id="story-mode" class="container hidden">
+            <h2>Story Mode</h2>
+            <div class="story-mode">
+                <p>Welcome to Teyvat! As a traveler, you must learn languages to communicate with locals and uncover ancient secrets.</p>
+                <p>Complete lessons to earn Mora (money) and scout for powerful characters!</p>
+            </div>
+            <button id="enter-lessons">Enter Lessons</button>
+        </div>
+        <div id="lesson" class="container hidden">
+            <div class="progress">
+                <p>Mora: <span id="mora">0</span> | XP: <span id="xp">0</span> | Streak: <span id="streak" class="streak">0</span></p>
+                <div class="xp-bar">
+                    <div class="xp-fill" id="xp-fill"></div>
+                </div>
+            </div>
+            <div id="question-area">
+                <div class="question" id="question">Translate: "Hello" to Japanese</div>
+                <div class="options" id="options">
+                    <div class="option" data-correct="false">こんにちは</div>
+                    <div class="option" data-correct="true">こんにちは</div>
+                    <div class="option" data-correct="false">Bonjour</div>
+                    <div class="option" data-correct="false">Guten Tag</div>
+                </div>
+                <input type="text" id="writing-input" class="writing-input hidden" placeholder="Write the character here">
+            </div>
+            <button id="next-lesson" class="hidden">Next Lesson</button>
+        </div>
+        <div id="scout" class="container hidden">
+            <h2>Scout for Characters</h2>
+            <p>Use Mora to scout Genshin Impact and Honkai Star Rail characters!</p>
+            <button id="scout-button">Scout (100 Mora)</button>
+            <div class="character-grid" id="character-grid">
+                <!-- Placeholder characters; in real app, load from API or list -->
+                <div class="character" data-name="Lumine" data-unlocked="true">
+                    <img src="https://i.imgur.com/lumine.jpg" alt="Lumine"> <!-- Placeholder image -->
+                    <p>Lumine</p>
+                </div>
+                <div class="character" data-name="Aether" data-unlocked="true">
+                    <img src="https://i.imgur.com/aether.jpg" alt="Aether">
+                    <p>Aether</p>
+                </div>
+                <div class="character" data-name="Zhongli" data-unlocked="false">
+                    <img src="https://i.imgur.com/zhongli.jpg" alt="Zhongli">
+                    <p>Zhongli (Locked)</p>
+                </div>
+                <!-- Add more HSR characters similarly -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let selectedLanguage = '';
+        let gender = '';
+        let xp = 0;
+        let mora = 0;
+        let streak = 0;
+        let currentQuestion = 0;
+        let isWritingLesson = false;
+        const questions = {
+            english: [
+                { q: 'Translate: "Hello" to English', options: ['Hello', 'Hola', 'Bonjour', 'Guten Tag'], correct: 'Hello' },
+                { q: 'What is "Thank you" in English?', options: ['Thank you', 'Gracias', 'Merci', 'Danke'], correct: 'Thank you' }
+            ],
+            japanese: [
+                { q: 'Translate: "Hello" to Japanese', options: ['こんにちは', 'Hola', 'Bonjour', 'Guten Tag'], correct: 'こんにちは' },
+                { q: 'Write "Hello" in Hiragana', writing: true, correct: 'こんにちは' }
+            ],
+            chinese: [
+                { q: 'Translate: "Hello" to Chinese', options: ['你好', 'Hola', 'Bonjour', 'Guten Tag'], correct: '你好' },
+                { q: 'Write "Hello" in Chinese', writing: true, correct: '你好' }
+            ],
+            korean: [
+                { q: 'Translate: "Hello" to Korean', options: ['안녕하세요', 'Hola', 'Bonjour', 'Guten Tag'], correct: '안녕하세요' },
+                { q: 'Write "Hello" in Hangul', writing: true, correct: '안녕하세요' }
+            ]
+        };
+
+        // Intro
+        document.getElementById('start-game').addEventListener('click', () => {
+            document.getElementById('intro').classList.add('hidden');
+            document.getElementById('home').classList.remove('hidden');
+        });
+
+        // Language selection
+        document.getElementById('english').addEventListener('click', () => selectLanguage('english'));
+        document.getElementById('japanese').addEventListener('click', () => selectLanguage('japanese'));
+        document.getElementById('chinese').addEventListener('click', () => selectLanguage('chinese'));
+        document.getElementById('korean').addEventListener('click', () => selectLanguage('korean'));
+
+        function selectLanguage(lang) {
+            selectedLanguage = lang;
+            document.getElementById('home').classList.add('hidden');
+            document.getElementById('gender-select').classList.remove('hidden');
+        }
+
+        // Gender selection
+        document.getElementById('girl').addEventListener('click', () => {
+            gender = 'girl';
+            document.getElementById('avatar-img').src = 'https://i.imgur.com/lumine.jpg'; // Lumine
+            document.getElementById('gender-select').classList.add('hidden');
+            document.getElementById('avatar-setup').classList.remove('hidden');
+        });
+        document.getElementById('boy').addEventListener('click', () => {
+            gender = 'boy';
+            document.getElementById('avatar-img').src = 'https://i.imgur.com/aether.jpg'; // Aether
+            document.getElementById('gender-select').classList.add('hidden');
+            document.getElementById('avatar-setup').classList.remove('hidden');
+        });
+
+        // Avatar customization
+        document.getElementById('hair-style').addEventListener('change', updateAvatar);
+        document.getElementById('hair-color').addEventListener('change', updateAvatar);
+        document.getElementById('clothes').addEventListener('change', updateAvatar);
+        document.getElementById('skin-tone').addEventListener('change', updateAvatar);
+
+        function updateAvatar() {
+            // For simplicity, just change to a custom URL; in real app, use API
+            const avatarUrl = `https://api.dicebear.com/7.x/avataaars/svg?hair=${document.getElementById('hair-style').value}&hairColor=${document.getElementById('hair-color').value}&clothing=${document.getElementById('clothes').value}&skinColor=${document.getElementById('skin-tone').value}`;
+            document.getElementById('avatar-img').src = avatarUrl;
+        }
+
+        document.getElementById('start-learning').addEventListener('click', () => {
+            document.getElementById('avatar-setup').classList.add('hidden');
+            document.getElementById('story-mode').classList.remove('hidden');
+        });
+
+        document.getElementById('enter-lessons').addEventListener('click', () => {
+            document.getElementById('story-mode').classList.add('hidden');
+            document.getElementById('lesson').classList.remove('hidden');
+            loadQuestion();
+        });
+
+        // Lesson logic
+        function loadQuestion() {
+            if (currentQuestion >= questions[selectedLanguage].length) {
+                alert('Chapter complete! Earned 50 Mora!');
+                mora += 50;
+                currentQuestion = 0;
+                updateProgress();
+                document.getElementById('lesson').classList.add('hidden');
+                document.getElementById('scout').classList.remove('hidden');
+                return;
+            }
+            const q = questions[selectedLanguage][currentQuestion];
+            document.getElementById('question').textContent = q.q;
+            const optionsDiv = document.getElementById('options');
+            const writingInput = document.getElementById('writing-input');
+            if (q.writing) {
+                optionsDiv.classList.add('hidden');
+                writingInput.classList.remove('hidden');
+                writingInput.value = '';
+                isWritingLesson = true;
+            } else {
+                optionsDiv.classList.remove('hidden');
+                writingInput.classList.add('hidden');
+                optionsDiv.innerHTML = '';
+                q.options.forEach(option => {
+                    const div = document.createElement('div');
+                    div.className = 'option';
+                    div.textContent = option;
+                    div.addEventListener('click', () => checkAnswer(option, q.correct));
+                    optionsDiv.appendChild(div);
+                });
+                isWritingLesson = false;
+            }
+        }
+
+        function checkAnswer(selected, correct) {
+            if (selected === correct) {
+                xp += 10;
+                mora += 10;
+                streak++;
+                alert('Correct! +10 XP, +10 Mora');
+            } else {
+                streak = 0;
+                alert('Wrong! Try again.');
+            }
+            updateProgress();
+            currentQuestion++;
+            document.getElementById('next-lesson').classList.remove('hidden');
+        }
+
+        document.getElementById('writing-input').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter' && isWritingLesson) {
+                const input = e.target.value;
+                const correct = questions[selectedLanguage][currentQuestion].correct;
+                checkAnswer(input, correct);
+            }
+        });
+
+        document.getElementById('next-lesson').addEventListener('click', () => {
+            document.getElementById('next-lesson').classList.add('hidden');
+            loadQuestion();
+        });
+
+        // Scout
+        document.getElementById('scout-button').addEventListener('click', () => {
+            if (mora >= 100) {
+                mora -= 100;
+                const characters = document.querySelectorAll('.character[data-unlocked="false"]');
+                if (characters.length > 0
